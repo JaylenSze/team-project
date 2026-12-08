@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import use_case.job_filter.JobFilterOutputData.FilteredJob;
 
 /** Filters the jobs returned for the current student. */
 public class JobFilterInteractor implements JobFilterInputBoundary {

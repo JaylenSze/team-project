@@ -1,8 +1,8 @@
 package view;
 
-import interface_adapter.job_filter.JobFilterViewData;
 import interface_adapter.job_filter.JobFilterController;
-import interface_adapter.job_filter.JobFilterState;
+import interface_adapter.job_filter.JobFilterViewModelData;
+import interface_adapter.job_filter.JobFilterViewModelState;
 import interface_adapter.job_filter.JobFilterViewModel;
 import interface_adapter.job_grouping.CreateJobGroupController;
 import interface_adapter.job_grouping.CreateJobGroupViewModelState;
@@ -43,7 +43,7 @@ public class JobFilterView extends JPanel {
   private final JLabel groupStatus = new JLabel(" ");
 
   /** The jobs currently shown, in table row order. */
-  private List<JobFilterViewData> shownJobs = List.of();
+  private List<JobFilterViewModelData> shownJobs = List.of();
 
   /**
    * Creates the Job Filter View.
@@ -147,11 +147,11 @@ public class JobFilterView extends JPanel {
     controller.showAllJobs(username);
   }
 
-  private void showResults(JobFilterState state) {
+  private void showResults(JobFilterViewModelState state) {
     shownJobs = state.getJobs();
     results.setRowCount(0);
 
-    for (JobFilterViewData job : shownJobs) {
+    for (JobFilterViewModelData job : shownJobs) {
       results.addRow(
               new Object[] {
                       job.title(), job.company(), job.locations(), job.date(), job.salary()

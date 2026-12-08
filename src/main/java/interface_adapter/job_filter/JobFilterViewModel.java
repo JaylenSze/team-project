@@ -10,13 +10,13 @@ public class JobFilterViewModel {
 
   public static final String VIEW_NAME = "job filter";
 
-  private JobFilterState state = new JobFilterState(List.of(), null);
+  private JobFilterViewModelState state = new JobFilterViewModelState(List.of(), null);
 
-  public JobFilterState getState() {
+  public JobFilterViewModelState getState() {
     return this.state;
   }
 
-  public void setState(JobFilterState state) {
+  public void setState(JobFilterViewModelState state) {
     this.state = state;
   }
 
