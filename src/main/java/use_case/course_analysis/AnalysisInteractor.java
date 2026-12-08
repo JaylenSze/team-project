@@ -67,7 +67,7 @@ public class AnalysisInteractor implements AnalysisInputBoundary {
           Student newStudent = skillDataAccessObject.get(analysisInputData.getUsername());
 
           userPresenter.prepareSuccessView(
-              new AnalysisOutputData(new ArrayList<>(newStudent.getCourses())));
+                  new AnalysisOutputData(new ArrayList<>(newStudent.getCourses())));
 
           userPresenter.prepareFailView("Could not analyze skills: " + e.getMessage());
         }

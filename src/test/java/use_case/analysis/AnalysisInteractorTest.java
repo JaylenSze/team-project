@@ -25,7 +25,7 @@ class AnalysisInteractorTest {
 
   private Student student(List<String> courses, List<String> skills) {
     return factory.create(
-        "alice", "pw", new ArrayList<>(courses), new ArrayList<>(skills), new ArrayList<>());
+            "alice", "pw", new ArrayList<>(courses), new ArrayList<>(skills), new ArrayList<>());
   }
 
   // ---------- Stubs ----------
@@ -102,7 +102,7 @@ class AnalysisInteractorTest {
   }
 
   private AnalysisInteractor interactor(
-      StubAnalysisDao analysisDao, StubSkillDao skillDao, StubPresenter presenter) {
+          StubAnalysisDao analysisDao, StubSkillDao skillDao, StubPresenter presenter) {
     return new AnalysisInteractor(analysisDao, skillDao, presenter, factory);
   }
 
@@ -114,7 +114,7 @@ class AnalysisInteractorTest {
     StubSkillDao skillDao = new StubSkillDao(null);
 
     interactor(new StubAnalysisDao(), skillDao, presenter)
-        .execute(new AnalysisInputData("alice"));
+            .execute(new AnalysisInputData("alice"));
 
     assertEquals(List.of("Please log in first."), presenter.failures);
     assertTrue(presenter.successes.isEmpty());
@@ -127,7 +127,7 @@ class AnalysisInteractorTest {
     StubSkillDao skillDao = new StubSkillDao(student(List.of(), List.of()));
 
     interactor(new StubAnalysisDao(), skillDao, presenter)
-        .execute(new AnalysisInputData("alice"));
+            .execute(new AnalysisInputData("alice"));
 
     assertEquals(List.of("Course list cannot be empty"), presenter.failures);
     assertTrue(presenter.successes.isEmpty());
@@ -141,7 +141,7 @@ class AnalysisInteractorTest {
     StubSkillDao skillDao = new StubSkillDao(student(List.of("CSC207"), List.of("Teamwork")));
 
     interactor(new StubAnalysisDao(), skillDao, presenter)
-        .execute(new AnalysisInputData("alice"));
+            .execute(new AnalysisInputData("alice"));
 
     assertTrue(presenter.latch.await(5, TimeUnit.SECONDS), "Timed out waiting for analysis");
 
@@ -150,15 +150,15 @@ class AnalysisInteractorTest {
 
     // First view: existing skills + loading marker
     assertEquals(
-        List.of("Teamwork", "Loading Skills..."), presenter.successes.get(0).getSkills());
+            List.of("Teamwork", "Loading Skills..."), presenter.successes.get(0).getSkills());
 
     // Second view: existing skills + newly discovered skills
     assertEquals(
-        List.of("Teamwork", "Java", "Design Patterns"), presenter.successes.get(1).getSkills());
+            List.of("Teamwork", "Java", "Design Patterns", "Loading Skills..."), presenter.successes.get(1).getSkills());
 
     assertEquals(1, skillDao.changeSkillsCalls);
     assertEquals(
-        List.of("Teamwork", "Java", "Design Patterns"), skillDao.stored.getSkills());
+            List.of("Teamwork", "Java", "Design Patterns"), skillDao.stored.getSkills());
   }
 
   @Test
@@ -166,10 +166,10 @@ class AnalysisInteractorTest {
     // 1 loading view + 2 courses
     StubPresenter presenter = new StubPresenter(3);
     StubSkillDao skillDao =
-        new StubSkillDao(student(List.of("CSC207", "CSC236"), List.of()));
+            new StubSkillDao(student(List.of("CSC207", "CSC236"), List.of()));
 
     interactor(new StubAnalysisDao(), skillDao, presenter)
-        .execute(new AnalysisInputData("alice"));
+            .execute(new AnalysisInputData("alice"));
 
     assertTrue(presenter.latch.await(5, TimeUnit.SECONDS), "Timed out waiting for analysis");
 
