@@ -7,6 +7,8 @@ import java.util.List;
 public class SkillListViewModel {
 
   public static final String TITLE_LABEL = "Skill List View";
+  public static final String SIGNUP_BUTTON_LABEL = "Analyze";
+  public static final String CANCEL_BUTTON_LABEL = "Cancel";
 
   private final List<SkillListViewModelListener> listeners = new ArrayList<>();
 

@@ -89,12 +89,12 @@ public class SkillsListView extends JPanel implements SkillListViewModelListener
   @Override
   public void stateChanged() {
     final SkillListState state = skillListViewModel.getState();
-
     errorLabel.setText(state.getSkillsError() == null ? " " : state.getSkillsError());
-
     skillsListModel.clear();
-    for (String skill : state.getSkills()) {
-      skillsListModel.addElement(skill);
+    if (state.getSkillsError() == null) {
+      for (String skill : state.getSkills()) {
+        skillsListModel.addElement(skill);
+      }
     }
   }
 
@@ -115,12 +115,9 @@ public class SkillsListView extends JPanel implements SkillListViewModelListener
                       BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(225, 229, 233)),
                       BorderFactory.createEmptyBorder(12, 14, 12, 14)));
 
-      final String text = String.valueOf(value);
-      final boolean isLoading = "Loading Skills...".equals(text);
-
-      final JLabel title = new JLabel(text);
-      title.setFont(new Font(Font.SANS_SERIF, isLoading ? Font.ITALIC : Font.BOLD, 15));
-      title.setForeground(isLoading ? Color.GRAY : LINKEDIN_BLUE);
+      final JLabel title = new JLabel(String.valueOf(value));
+      title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
+      title.setForeground(LINKEDIN_BLUE);
       card.add(title, BorderLayout.CENTER);
       return card;
     }

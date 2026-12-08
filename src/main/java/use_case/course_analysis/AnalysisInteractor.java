@@ -32,7 +32,9 @@ public class AnalysisInteractor implements AnalysisInputBoundary {
       userPresenter.prepareFailView("Course list cannot be empty");
     } else {
 
-      userPresenter.prepareSuccessView(new AnalysisOutputData(new ArrayList(withLoading(student.getSkills()))));
+      ArrayList loading = new ArrayList(student.getSkills());
+      loading.add("Loading Skills...");
+      userPresenter.prepareSuccessView(new AnalysisOutputData(loading));
 
       new Thread(() -> {
         try {
@@ -52,30 +54,25 @@ public class AnalysisInteractor implements AnalysisInputBoundary {
                             student.getName(),
                             student.getPassword(),
                             student.getCourses(),
-                            new ArrayList<>(skills),
+                            skills,
                             student.getJobGroups());
 
             skillDataAccessObject.changeSkills(updatedStudent);
 
-            userPresenter.prepareSuccessView(new AnalysisOutputData(withLoading(updatedStudent.getSkills())));
+            userPresenter.prepareSuccessView(new AnalysisOutputData(updatedStudent.getSkills()));
           }
-
-          Student finalStudent = skillDataAccessObject.get(analysisInputData.getUsername());
-          userPresenter.prepareSuccessView(new AnalysisOutputData(new ArrayList<>(finalStudent.getSkills())));
 
         } catch (RuntimeException e) {
 
-          userPresenter.prepareFailView("Could not analyze skills: " + e.getMessage());
+          Student newStudent = skillDataAccessObject.get(analysisInputData.getUsername());
 
+          userPresenter.prepareSuccessView(
+              new AnalysisOutputData(new ArrayList<>(newStudent.getCourses())));
+
+          userPresenter.prepareFailView("Could not analyze skills: " + e.getMessage());
         }
       }).start();
     }
-  }
-
-  private ArrayList<String> withLoading(java.util.List<String> skills) {
-    ArrayList<String> list = new ArrayList<>(skills);
-    list.add("Loading Skills...");
-    return list;
   }
 
   @Override
