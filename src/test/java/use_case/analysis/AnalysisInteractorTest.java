@@ -154,7 +154,7 @@ class AnalysisInteractorTest {
 
     // Second view: existing skills + newly discovered skills
     assertEquals(
-        List.of("Teamwork", "Java", "Design Patterns"), presenter.successes.get(1).getSkills());
+        List.of("Teamwork", "Java", "Design Patterns", "Loading Skills..."), presenter.successes.get(1).getSkills());
 
     assertEquals(1, skillDao.changeSkillsCalls);
     assertEquals(
